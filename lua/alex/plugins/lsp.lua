@@ -42,6 +42,20 @@ return {
             vim.keymap.set({ 'n', 'x' }, '<F3>', '<cmd>lua vim.lsp.buf.format({async = true})<cr>', opts)
             vim.keymap.set('n', '<F4>', '<cmd>lua vim.lsp.buf.code_action()<cr>', opts)
 
+            vim.keymap.set('n', '<leader>do', '<cmd>lua vim.diagnostic.open_float()<CR>',
+                { noremap = true, silent = true })
+            vim.keymap.set('n', '<leader>d[', '<cmd>lua vim.diagnostic.goto_prev()<CR>',
+                { noremap = true, silent = true })
+            vim.keymap.set('n', '<leader>d]', '<cmd>lua vim.diagnostic.goto_next()<CR>',
+                { noremap = true, silent = true })
+
+            -- The following command requires plug-ins "nvim-telescope/telescope.nvim", "nvim-lua/plenary.nvim", and optionally "kyazdani42/nvim-web-devicons" for icon support
+            -- vim.api.nvim_set_keymap('n', '<leader>dd', '<cmd>Telescope diagnostics<CR>',
+            --    { noremap = true, silent = true })
+            -- If you don't want to use the telescope plug-in but still want to see all the errors/warnings, comment out the telescope line and uncomment this:
+            vim.keymap.set('n', '<leader>dd', '<cmd>lua vim.diagnostic.setloclist()<CR>',
+                { noremap = true, silent = true })
+
             -- autoformat on save
             require("lsp-format").setup {}
             require("lsp-format").on_attach(client, bufnr)
@@ -65,7 +79,7 @@ return {
                 "gopls",
                 "glsl_analyzer",
                 "lua_ls",
-                "ltex",
+                "ltex_plus",
                 "neocmake",
                 "ols",
                 "powershell_es",
