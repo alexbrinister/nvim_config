@@ -1,4 +1,4 @@
-vim.opt.nu = true
+vim.opt.number = true
 
 vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
@@ -34,14 +34,9 @@ vim.opt.ruler = true
 vim.opt.showcmd = true
 vim.opt.cursorline = true
 
-vim.opt.ttyfast = true
-
 vim.opt.spell = true
 
-vim.opt.number = true
-
 vim.opt.exrc = true
-vim.opt.secure = true
 
 vim.opt.listchars = {
     tab = '▸ ',
@@ -54,7 +49,6 @@ vim.opt.listchars = {
 vim.opt.list = true
 
 if vim.fn.has('win32') == 1 then
-    vim.opt.undodir = os.getenv("USERPROFILE") .. "/.vim/undodir"
     vim.o.shellcmdflag =
     '-NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command [Console]::InputEncoding=[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;'
     vim.o.shellredir = '2>&1 | Out-File -Encoding UTF8 %s; exit $LastExitCode'
@@ -63,6 +57,4 @@ if vim.fn.has('win32') == 1 then
     vim.o.shellxquote = ''
 
     vim.o.shell = 'pwsh'
-else
-    vim.opt.undodir = os.getenv("HOME") .. "/.vim/undodir"
 end
